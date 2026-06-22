@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restaurant Menu</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🍽️ Restaurant Menu Management</h1>
+        
+        <!-- Add Food Form -->
+        <div class="form-section">
+            <h2>Add New Food</h2>
+            <form id="addFoodForm">
+                <input type="text" id="foodName" placeholder="Food Name" required>
+                
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Appetizer">Appetizer</option>
+                    <option value="Main Course">Main Course</option>
+                    <option value="Dessert">Dessert</option>
+                    <option value="Beverage">Beverage</option>
+                </select>
+                
+                <input type="number" id="price" placeholder="Price" required>
+                <input type="number" id="quantity" placeholder="Quantity" required>
+                <input type="number" id="rating" placeholder="Rating (1-5)" min="1" max="5">
+                
+                <button type="submit"> Add Food</button>
+            </form>
+        </div>
+        
+        <!-- Search & Sort Section -->
+        <div class="controls-section">
+            <input type="text" id="searchInput" placeholder="🔍 Search food by name">
+            <button onclick="searchFood()">Search</button>
+            
+            <button onclick="sortByPrice('asc')">📈 Sort Low to High</button>
+            <button onclick="sortByPrice('desc')">📉 Sort High to Low</button>
+            <button onclick="getAllFood()">🔄 Refresh All</button>
+        </div>
+        
+        <!-- Food List -->
+        <div class="food-list" id="foodList">
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>
